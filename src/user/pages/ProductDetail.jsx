@@ -370,6 +370,13 @@ const ProductDetail = () => {
 	};
 
 	const onAddToWishlist = async () => {
+		// Check authentication before adding to wishlist
+		if (!isAuthenticated) {
+			toast.error('Please login to add items to wishlist');
+			navigate('/login');
+			return;
+		}
+		
 		try {
 			const productData = {
 				id: currentProduct.id || currentProduct._id,
@@ -393,6 +400,13 @@ const ProductDetail = () => {
 	const onAddToCart = async () => {
 		if (!selectedSize) {
 			toast.error('Please select a size');
+			return;
+		}
+		
+		// Check authentication before adding to cart
+		if (!isAuthenticated) {
+			toast.error('Please login to add items to cart');
+			navigate('/login');
 			return;
 		}
 		
@@ -659,7 +673,14 @@ const ProductDetail = () => {
 							<div>
 								{/* TRY BEFORE YOU BUY Button */}
 								<button
-									onClick={() =>
+									onClick={() => {
+										// Check authentication before trying before you buy
+										if (!isAuthenticated) {
+											toast.error('Please login to use Try Before You Buy');
+											navigate('/login');
+											return;
+										}
+										
 										navigate('/try-before', {
 											state: {
 												product: {
@@ -670,8 +691,8 @@ const ProductDetail = () => {
 													thumb: activeImg || images?.[0],
 												},
 											},
-										})
-									}
+										});
+									}}
 									className="w-full h-12 bg-gradient-to-r from-[#8B4513] to-[#D2691E] text-white font-bold text-sm uppercase tracking-wide rounded-lg flex items-center justify-center gap-2 hover:from-[#7A3E0F] hover:to-[#B85A1A] transition-all duration-200"
 								>
 									<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

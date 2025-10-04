@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ChevronDown } from "lucide-react";
+import loginBg from "../../assets/images/login-bg.jpg";
+import loginImg from "../../assets/images/login-img.jpg";
 
 const Login = () => {
   const [mobileNumber, setMobileNumber] = useState("");
@@ -52,7 +54,7 @@ const Login = () => {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: "url('/src/assets/images/login-bg.jpg')",
+        backgroundImage: `url(${loginBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat"
@@ -86,9 +88,9 @@ const Login = () => {
         {/* Left Section - Image */}
         <div className="w-[40%] relative overflow-hidden">
           <img 
-            src="/src/assets/images/login-img.jpg" 
+            src={loginImg} 
             alt="Fashion Model" 
-            className="w-full h-full object-cover object-center object-top"
+            className="w-full h-full object-cover object-top"
             style={{
               objectPosition: "center top"
             }}
